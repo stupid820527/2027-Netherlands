@@ -491,7 +491,7 @@ function itemRow(n,i){
    ${i.note?`<div class="note">${esc(i.note)}</div>`:''}
    ${i.warn&&i.warn.length?`<ul class="warn">${i.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
    ${ttHTML(n,i)}
-   <div class="links"><a class="lk nv" href="${nav(gq)}" target="_blank" rel="noopener">🧭 導航</a>${PHOTO.includes(i.kind)&&i.en?`<a class="lk ph" href="${imgs((i.en||i.nm).split(' · ')[0]+' Netherlands')}" target="_blank" rel="noopener">📷 照片</a>`:''}${['早午餐','午餐','晚餐'].includes(i.kind)&&i.en&&!/Breakfast|Dinner|中式|Giethoorn/.test(i.en+i.nm)?`<a class="lk yp" href="${yelp(i.en.split(' · ')[0])}" target="_blank" rel="noopener">⭐ 評價</a>`:''}${i.url?`<a class="lk buy" href="${esc(i.url)}" target="_blank" rel="noopener">🎫 訂票</a>`:''}</div>
+   <div class="links"><a class="lk nv" href="${nav(gq)}" target="_blank" rel="noopener">🧭 導航</a>${['早午餐','午餐','晚餐'].includes(i.kind)&&i.en&&!/Breakfast|Dinner|中式|Giethoorn/.test(i.en+i.nm)?`<a class="lk yp" href="${yelp(i.en.split(' · ')[0])}" target="_blank" rel="noopener">⭐ 評價</a>`:''}${i.url?`<a class="lk buy" href="${esc(i.url)}" target="_blank" rel="noopener">🎫 訂票</a>`:''}</div>
    <div class="tools"><span class="handle" aria-label="按住拖曳排序">⠿ 拖曳</span><button data-act="edit-item" data-n="${n}" data-id="${esc(i.id)}">✏️ 修改</button><button class="del ${armed?'armed':''}" data-act="del-item" data-n="${n}" data-id="${esc(i.id)}">${armed?'確定刪除？':'🗑 刪除'}</button>${i.img?`<button data-act="rm-pic" data-n="${n}" data-id="${esc(i.id)}">🖼 移除照片</button>`:''}</div>
   </div>${thumb}</li>`;
 }
