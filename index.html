@@ -13,12 +13,22 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>html{padding-top:env(safe-area-inset-top,0px)}body{margin:0;-webkit-text-size-adjust:100%}img{max-width:100%}[hidden]{display:none!important}.pcard{position:relative;background:var(--card,#fff);box-shadow:0 1px 3px rgba(0,0,0,.08);border-radius:12px;padding:10px 12px;margin-top:8px}.pcard>b{display:block;font-size:15px;padding-right:36px}.pcard .pz{position:absolute;right:4px;top:4px;border:0;background:none;font-size:18px;padding:6px;cursor:pointer}.pl{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:#F2F7FD;border-radius:10px;padding:9px 10px;margin-top:6px;color:inherit;font-size:14px;cursor:pointer}.pl em{font-style:normal;font-size:12px;font-weight:700;color:#3a5a8a;flex:none}.pl span{flex:1;color:#2b4a7a;line-height:1.4}.pl i{font-style:normal;flex:none}.pl.spk{background:#E3F1FF;outline:2px solid #9CC7F2}
-.ttb{background:#EEF5FF;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px}.ttb small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}.ttr{display:flex;flex-direction:column;gap:4px;padding:6px 0;border-top:1px dashed #C9D8EE}.ttr:first-of-type{border-top:0}.ttl{display:flex;gap:6px;flex-wrap:wrap}.ttl .lk{font-size:12.5px}.row.srt{grid-template-columns:30px 28px minmax(0,1fr) auto}.ph,.gh{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;touch-action:none;cursor:grab;user-select:none}.gh{margin-right:8px;vertical-align:middle}.pkl{min-height:8px}.pkb{display:flex;gap:4px;align-items:center}.pe{border:0;background:none;font-size:16px;cursor:pointer;padding:2px 4px;opacity:.75}</style>
+.ttb{background:#EEF5FF;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px}.ttb small{display:block;color:var(--muted);font-size:11.5px;margin-top:4px}.ttr{display:flex;flex-direction:column;gap:4px;padding:6px 0;border-top:1px dashed #C9D8EE}.ttr:first-of-type{border-top:0}.ttl{display:flex;gap:6px;flex-wrap:wrap}.ttl .lk{font-size:12.5px}.row.srt{grid-template-columns:30px 28px minmax(0,1fr) auto}.ph,.gh{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-size:15px;touch-action:none;cursor:grab;user-select:none}.gh{margin-right:8px;vertical-align:middle}.pkl{min-height:8px}.pkb{display:flex;gap:4px;align-items:center}.pe{border:0;background:none;font-size:16px;cursor:pointer;padding:2px 4px;opacity:.75}.dmaps{margin:0 0 14px}.dmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dmh b{font-size:15px}
+.dmw{margin-bottom:10px;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.1);background:#fff}
+.dmt{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;font-weight:700;font-size:14px}.dmt .pillbtn{padding:3px 10px;font-size:13px}
+.dmap{height:320px;width:100%}.dmn{font-size:12px;color:var(--muted);margin-top:2px}
+.dmw.fs{position:fixed;inset:0;z-index:9999;border-radius:0;margin:0;display:flex;flex-direction:column}.dmw.fs .dmap{flex:1;height:auto}
+.mkw{background:none;border:0}.mk{display:flex;align-items:center;gap:3px;transform:translate(-12px,-12px);white-space:nowrap;pointer-events:auto}
+.mk b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:800 12px var(--f-num,sans-serif);display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.mk span{background:rgba(255,255,255,.93);padding:1px 6px;border-radius:6px;font-size:12px;font-weight:700;color:#333;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+</style>
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <style>
 /* Layout: pastel travel-planner app — day cards in candy colors, emoji bubbles on a dotted timeline, bottom tab bar. Deliberately single light theme (the user asked for a cute look). */
@@ -453,6 +463,7 @@ function dayCard(d){
    <div class="day-body">
     ${CAN&&!U.book?`<div class="edit-bar"><button class="pillbtn ${U.edit?'on':''}" data-act="edit">${U.edit?'✓ 完成':'✏️ 編輯行程'}</button>${U.edit?`<button class="pillbtn add addbtn" data-act="add-item" data-n="${d.n}">＋ 新增</button>`:''}</div>`:''}
     <div class="meals">${meal('b','🥐 早餐')}${meal('l','🥪 午餐')}${meal('d','🍲 晚餐')}</div><div class="links" style="margin:-4px 0 12px"><a class="lk yp" href="https://www.yelp.com/search?cflt=breakfast_brunch&find_loc=Amsterdam%2C+Noord-Holland" target="_blank" rel="noopener">⭐ Yelp 早午餐排行</a><a class="lk yp" href="https://www.yelp.com/search?cflt=restaurants&find_loc=Amsterdam-Centrum%2C+Amsterdam%2C+Noord-Holland" target="_blank" rel="noopener">⭐ Yelp 市中心餐廳排行</a></div>
+    ${mapBlock(d)}
     <ol class="tl" data-n="${d.n}">${(d.items||[]).map(i=>itemRow(d.n,i)).join('')}</ol>
     ${d.notes&&d.notes.length?`<div class="notes"><b>📝 小提醒</b><ul>${d.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
     ${giftBlock(d)}
@@ -485,6 +496,30 @@ const TT={
 function ttHTML(n,i){const L=TT[i.id];if(!L)return '';const day=4+n,dt='2027-02-'+String(day).padStart(2,'0');const t0=((i.t||'').match(/\d{1,2}:\d{2}/)||[''])[0];
  return `<div class="ttb"><b>🕒 時刻表（點了直接查這一段）</b>${L.map(([ic,a,b,ga,gb,tm,ns])=>{const tt=(tm||t0).padStart(5,'0');const g=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(ga)}&destination=${encodeURIComponent(gb)}&travelmode=transit`;const nsu=ns?`https://www.ns.nl/en/journeyplanner/#/?vertrek=${encodeURIComponent(a)}&vertrektype=treinstation&aankomst=${encodeURIComponent(b)}&aankomsttype=treinstation&type=vertrek&tijd=${dt}T${tt}`:'';
  return `<div class="ttr"><span>${ic} ${esc(a)} → ${esc(b)}</span><span class="ttl"><a class="lk" href="${g}" target="_blank" rel="noopener">🗺️ Google 班次</a>${nsu?`<a class="lk" href="${nsu}" target="_blank" rel="noopener">🇳🇱 NS ${n<=11?2+'/'+day:''} ${tt}</a>`:''}</span></div>`;}).join('')}<small>Google 預設顯示「現在」出發的班次，按「出發時間」可改成當天的時間${L.some(x=>x[6])?'；NS 按鈕已帶入當天日期和時間':''}</small></div>`;}
+const MAPS={"1":[{"nm":"布魯塞爾","p":[["g3",50.83644,4.33701,"南站（下車）",1],["g3",50.845504,4.357096,"中央車站"],["g3",50.844013,4.355786,"寄行李"],["b5",50.846789,4.352436,"大廣場"],["b6",50.844993,4.349989,"尿尿小童"],["b7",50.84612,4.352032,"Dandoy"],["b8",50.847893,4.354654,"龍蝦午餐"],["b8b",50.850643,4.35235,"Galet 鬆餅"],["b9",50.848083,4.355251,"皇家迴廊"],["g11",50.844013,4.355786,""],["g11",50.845504,4.357096,""]]},{"nm":"根特","p":[["g11",51.036113,3.710839,"根特車站",1],["g12",51.05526,3.71878,"萬豪飯店"],["g14",51.05428,3.721162,"超市"],["g13",51.054768,3.72075,"香草河岸"],["g13",51.053885,3.720542,"聖米歇爾橋"],["g15",51.05526,3.71878,""]]}],"2":[{"nm":"布魯日","p":[["j2",51.197546,3.216966,"布魯日車站"],["j4",51.208688,3.224408,"市集廣場＋鐘樓"],["j4b",51.208511,3.225837,"Chez Albert 鬆餅"],["j5",51.208134,3.226545,"聖血大教堂"],["j6",51.207137,3.227506,"玫瑰碼頭"],["j7",51.202447,3.224178,"啤酒廠午餐"],["j8",51.20469,3.224447,"聖母教堂"],["j8",51.201281,3.223046,"貝居安會院"],["j9",51.199729,3.223942,"愛之湖"],["j10",51.197546,3.216966,""]]},{"nm":"根特","p":[["j1",51.05526,3.71878,"萬豪飯店"],["j2",51.054118,3.722002,"Korenmarkt"],["j2",51.036113,3.710839,"根特車站",1],["j10",51.036113,3.710839,"",1],["j10c",51.053234,3.726506,"聖巴夫主教堂"],["j10d",51.053754,3.724755,"鐘樓"],["j10d",51.053914,3.722936,"聖尼古拉教堂"],["j11",51.05526,3.71878,""],["j12",51.054118,3.722002,""]]}],"3":[{"nm":"根特","p":[["k1",51.05526,3.71878,"萬豪飯店"],["k2",51.057177,3.720723,"伯爵城堡"],["k2b",51.055422,3.720277,"遊船碼頭"],["k3",51.05526,3.71878,""],["k3",51.036113,3.710839,"根特車站",1]]},{"nm":"阿姆斯特丹","p":[["k4",52.38903,4.838297,"Sloterdijk 車站"],["k4",52.386846,4.839518,"Hotel2Stay"],["s7",52.385712,4.869448,"Westergas 市集"],["s8",52.36679,4.867915,"Foodhallen"],["s9",52.386846,4.839518,""]]}],"4":[{"nm":"阿姆斯特丹","p":[["m1",52.386846,4.839518,"Hotel2Stay",1],["m2",52.38903,4.838297,"Sloterdijk 車站",1],["m2",52.359916,4.890758,"Vijzelgracht 站"],["i16",52.357831,4.891825,"海尼根"],["m5",52.379128,4.900272,"中央車站"],["m10",52.379128,4.900272,""],["m10",52.36121,4.90795,"Weesperplein 站"],["f3b",52.36166,4.899816,"Pistoia 晚餐"],["m14",52.386846,4.839518,"",1]]},{"nm":"海牙","p":[["m5",52.08108,4.32412,"海牙中央車站"],["h2",52.079938,4.315797,"Plein 午餐"],["h3",52.080432,4.314315,"莫瑞泰斯美術館"],["h4",52.080471,4.312958,"宮廷池"],["m10",52.08108,4.32412,""]]}],"5":[{"nm":"阿姆斯特丹","p":[["n1",52.386846,4.839518,"Hotel2Stay",1],["n2",52.38903,4.838297,"Sloterdijk 車站",1],["n2",52.379128,4.900272,"中央車站"],["i12",52.379094,4.886284,"Winkel 43"],["i37",52.358076,4.881205,"梵谷博物館"],["f2a",52.368827,4.884062,"Fabel Friet"],["i2b",52.370382,4.88606,"九小街"],["i33",52.375218,4.883977,"安妮之家"],["v12",52.377623,4.886163,"Pancake Bakery"],["v13",52.379128,4.900272,""],["v13",52.386846,4.839518,"",1]]}],"6":[{"nm":"會合＋跟團","p":[["i603",52.386846,4.839518,"Hotel2Stay"],["i604",52.308952,4.762613,"史基浦會合"],["g6a",52.713675,6.080977,"羊角村"],["g6c",52.474017,4.82273,"風車村"],["g6e",52.362571,4.880108,"阿姆斯特丹萬豪"]]}],"8":[{"nm":"台夫特・鹿特丹","p":[["g8b",52.001401,4.366887,"台夫特藍陶"],["g8d",51.91998,4.486983,"市場大廳"],["g8e",51.920188,4.490575,"方塊屋"],["g8g",51.92247,4.471607,"鹿特丹萬豪"]]}],"9":[{"nm":"小孩堤防・豪達","p":[["g9b",51.887741,4.638007,"小孩堤防"],["g9d",52.011436,4.70993,"豪達煎餅"],["g9f",52.362571,4.880108,"阿姆斯特丹萬豪"]]}],"10":[{"nm":"阿姆斯特丹","p":[["g10b",52.359998,4.885219,"國家博物館"],["g10c",52.373031,4.893253,"水壩廣場"],["g10e",52.362571,4.880108,"萬豪飯店"]]}]};
+let LMAPS=[],MAPHIDE=false;
+function mapPts(d,sec){const idx={};(d.items||[]).forEach((i,k)=>idx[i.id]=k);
+ return sec.p.map((p,j)=>({id:p[0],ll:[p[1],p[2]],lb:p[3],far:!!p[4],j})).filter(p=>idx[p.id]!==undefined).sort((a,b)=>idx[a.id]-idx[b.id]||a.j-b.j);}
+function mapBlock(d){if(U.book)return '';const secs=MAPS[d.n];if(!secs)return '';
+ const ok=secs.map((s,k)=>[s,k]).filter(([s])=>mapPts(d,s).some(p=>p.lb));if(!ok.length)return '';
+ return `<div class="dmaps"><div class="dmh"><b>🗺️ 今日範圍</b><button class="pillbtn dmtg" type="button">${MAPHIDE?'展開地圖':'收起'}</button></div>${MAPHIDE?'':ok.map(([s,k])=>`<div class="dmw"><div class="dmt"><span>📍 ${esc(s.nm)}</span><button class="pillbtn dmfs" type="button">⛶ 放大</button></div><div class="dmap" data-n="${d.n}" data-k="${k}"></div></div>`).join('')+'<div class="dmn">數字是當天的順序，點地點可以看時間。地圖先對準步行範圍，比較遠的車站在畫面外，兩指縮小就看得到；按「放大」可以拖曳地圖。</div>'}</div>`;}
+function initMaps(){LMAPS.forEach(m=>{try{m.remove();}catch(e){}});LMAPS=[];
+ document.querySelectorAll('.dmtg').forEach(b=>b.onclick=()=>{MAPHIDE=!MAPHIDE;render();});
+ if(!window.L)return;const mob=L.Browser.mobile;
+ document.querySelectorAll('.dmap').forEach(el=>{const n=+el.dataset.n,d=dayDoc(n),sec=MAPS[n][+el.dataset.k];if(!d)return;
+  const pts=mapPts(d,sec),c=['','#E2603A','#C08A00','#2E9E5B','#3B6FD8','#D14C93','#7A5BD6','#E2603A','#C08A00','#2E9E5B','#3B6FD8','#D14C93'][n]||'#C0392B';
+  const m=L.map(el,{dragging:!mob,scrollWheelZoom:false,tap:false,zoomControl:true,attributionControl:true});
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+  L.polyline(pts.map(p=>p.ll),{color:c,weight:3,opacity:.75,dashArray:'6 6'}).addTo(m);
+  let k=0;const vis=pts.filter(p=>p.lb);
+  vis.forEach(p=>{k++;const it=(d.items||[]).find(i=>i.id===p.id)||{};
+   const ic=L.divIcon({className:'mkw',html:`<div class="mk" style="--c:${c}"><b>${k}</b><span>${esc(p.lb)}</span></div>`,iconSize:null,iconAnchor:[0,0]});
+   L.marker(p.ll,{icon:ic}).addTo(m).bindPopup(`<b>${esc(it.t||'')}</b><br>${esc(it.nm||p.lb)}`);});
+  const core=vis.filter(p=>!p.far).length>1?vis.filter(p=>!p.far):vis;const fit=()=>{if(core.length>1)m.fitBounds(L.latLngBounds(core.map(p=>p.ll)),{paddingTopLeft:[30,30],paddingBottomRight:[95,30],maxZoom:17});else m.setView(core[0].ll,15);};fit();
+  const w=el.closest('.dmw'),fb=w.querySelector('.dmfs');
+  fb.onclick=()=>{const on=!w.classList.contains('fs');w.classList.toggle('fs',on);document.body.style.overflow=on?'hidden':'';fb.textContent=on?'✕ 關閉':'⛶ 放大';
+   setTimeout(()=>{m.invalidateSize();if(on||!mob)m.dragging.enable();else m.dragging.disable();fit();},60);};
+  LMAPS.push(m);});}
 function itemRow(n,i){
   const TG={unv:['unv','未確認'],cf:['done','✓ 已確認'],book:['book','要預訂'],booked:['done','✅ 已預訂']};const tags=(i.tags||[]).filter(t=>TG[t]).map(t=>CAN&&!U.book?`<button class="chip ${TG[t][0]} tg" data-act="tag" data-n="${n}" data-id="${i.id}|${t}" title="點一下切換">${TG[t][1]}</button>`:`<span class="chip ${TG[t][0]}">${TG[t][1]}</span>`).join('');
   const facts=[i.stay&&`⏱ 停留 ${esc(i.stay)}`,i.move&&`${mvIcon(i.move)} ${esc(i.move)}`,i.cost&&`💶 ${esc(i.cost)}`].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
@@ -909,6 +944,7 @@ function render(){
   if(U.tab==='pack'&&U.pkSort&&!U.book&&window.Sortable){const save=()=>{const out=[];document.querySelectorAll('.pkgs .grp').forEach(g=>{const c=g.dataset.cat;g.querySelectorAll('.pkl .row').forEach(r=>{const x=S.pack.find(p=>p.id===r.dataset.id);if(x)out.push(Object.assign({},x,{cat:c}));});});S.pack.forEach(p=>{if(!out.some(o=>o.id===p.id))out.push(p);});S.pack=out;write('trip/pack',{list:S.pack});toast('順序已儲存');render();};
     const gs=document.querySelector('.pkgs');if(gs)sortables.push(Sortable.create(gs,{handle:'.gh',animation:160,ghostClass:'sortable-ghost',onEnd:save}));
     document.querySelectorAll('.pkl').forEach(el=>sortables.push(Sortable.create(el,{group:'pk',handle:'.ph',animation:160,ghostClass:'sortable-ghost',onEnd:save})));}
+  initMaps();
   window.scrollTo(0,y);
 }
 
