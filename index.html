@@ -818,18 +818,106 @@ const findTrip=id=>(S.trips||[]).find(t=>t.id===id);
 function saveTrips(){return write('trips/index',{list:S.trips});}
 function patchTrip(id,fn){S.trips=(S.trips||[]).map(t=>t.id===id?fn(JSON.parse(JSON.stringify(t))):t);render();saveTrips();}
 
-function heroSVG(){return `<svg viewBox="0 0 360 170" role="img" aria-label="飛機從台灣起飛" style="width:100%;height:auto;display:block">
- <defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBFF"/><stop offset="1" stop-color="#FFF1E4"/></linearGradient></defs>
- <rect width="360" height="170" rx="22" fill="url(#hsky)"/>
- <path d="M0 128 Q60 118 120 128 T240 126 T360 124 V170 H0Z" fill="#BFE0F5"/>
- <path d="M0 140 Q70 132 140 142 T280 138 T360 140 V170 H0Z" fill="#A7D3EF"/>
- <g fill="#fff" opacity=".95"><ellipse cx="62" cy="40" rx="20" ry="9"/><ellipse cx="78" cy="35" rx="14" ry="10"/><ellipse cx="292" cy="98" rx="18" ry="8"/><ellipse cx="306" cy="93" rx="12" ry="8"/><ellipse cx="196" cy="30" rx="13" ry="6"/></g>
- <path d="M101 62 C107 64 109 70 107 77 C105 88 101 100 96 111 C91 122 86 132 80 139 C77 134 75 127 74 120 C72 110 73 99 77 89 C82 78 89 68 95 63 Z" fill="#7CC79B" stroke="#4E9E6E" stroke-width="2.5" stroke-linejoin="round"/>
- <circle cx="102" cy="71" r="3.4" fill="#FF8FA3" stroke="#fff" stroke-width="1.5"/>
- <text x="112" y="120" font-size="12" font-weight="700" fill="#4A6E86">台灣 TPE</text>
- <path d="M102 71 C140 44 190 34 238 42 S300 56 318 40" fill="none" stroke="#FF8FA3" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/>
- <g transform="translate(318 40) rotate(-28)"><path d="M-14 0 L10 -2 Q16 0 10 2 L-14 0Z" fill="#5B8DEF"/><path d="M-2 -1 L-8 -13 L-3 -13 L6 -1Z M-2 1 L-8 13 L-3 13 L6 1Z" fill="#5B8DEF"/><path d="M-13 0 L-17 -6 L-14 -6 L-9 -1Z M-13 0 L-17 6 L-14 6 L-9 1Z" fill="#5B8DEF"/></g>
- <g fill="#FFC94D"><path d="M30 92 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M262 18 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M336 120 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+function heroSVG(){return `<svg viewBox="0 0 360 200" role="img" aria-label="比利時與荷蘭：鐘樓、階梯山牆、鬆餅、運河屋、風車、鬱金香" style="width:100%;height:auto;display:block">
+ <defs>
+  <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCEBFF"/><stop offset="1" stop-color="#FFF1E4"/></linearGradient>
+  <linearGradient id="hwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7D3EF"/><stop offset="1" stop-color="#8CC3E6"/></linearGradient>
+ </defs>
+ <rect width="360" height="200" rx="22" fill="url(#hsky)"/>
+ <circle cx="328" cy="30" r="13" fill="#FFD66B"/><circle cx="328" cy="30" r="19" fill="#FFD66B" opacity=".25"/>
+ <g fill="#fff" opacity=".95"><ellipse cx="70" cy="30" rx="18" ry="8"/><ellipse cx="84" cy="25" rx="12" ry="9"/><ellipse cx="236" cy="40" rx="16" ry="7"/><ellipse cx="249" cy="35" rx="11" ry="8"/></g>
+ 
+ <text x="12" y="70" font-size="9" font-weight="700" fill="#7A93A8">TPE</text>
+ <path d="M20 60 C70 30 130 22 170 30 S220 40 236 22" fill="none" stroke="#FF8FA3" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round"/>
+ <g transform="translate(238 21) rotate(-35) scale(.8)"><path d="M-14 0 L10 -2 Q16 0 10 2 L-14 0Z" fill="#5B8DEF"/><path d="M-2 -1 L-8 -13 L-3 -13 L6 -1Z M-2 1 L-8 13 L-3 13 L6 1Z" fill="#5B8DEF"/><path d="M-13 0 L-17 -6 L-14 -6 L-9 -1Z M-13 0 L-17 6 L-14 6 L-9 1Z" fill="#5B8DEF"/></g>
+
+ 
+ 
+ <g stroke="#B98B5E" stroke-width="1.6" stroke-linejoin="round">
+  <rect x="34" y="84" width="26" height="68" fill="#EDCFA8"/>
+  <rect x="38" y="58" width="18" height="27" fill="#F2D9B8"/>
+  <path d="M38 58 L47 44 L56 58Z" fill="#C98F62"/>
+  <rect x="42" y="66" width="10" height="9" rx="4" fill="#fff"/>
+  <circle cx="47" cy="70.5" r="2.4" fill="none"/>
+ </g>
+ <g fill="#B98B5E"><rect x="40" y="96" width="5" height="9" rx="2"/><rect x="49" y="96" width="5" height="9" rx="2"/><rect x="40" y="114" width="5" height="9" rx="2"/><rect x="49" y="114" width="5" height="9" rx="2"/><path d="M42 152 v-12 a5 5 0 0 1 10 0 v12z"/></g>
+ 
+ <line x1="47" y1="44" x2="47" y2="30" stroke="#8A6B53" stroke-width="1.4"/>
+ <g transform="translate(47 30)"><rect width="5" height="9" fill="#2B2B2B"/><rect x="5" width="5" height="9" fill="#FFD43B"/><rect x="10" width="5" height="9" fill="#EF3340"/></g>
+ 
+ <g stroke="#9C7A62" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M62 152 V104 h3 v-6 h3 v-6 h3 v-6 h4 v6 h3 v6 h3 v6 h3 V152Z" fill="#F6B89A"/>
+  <path d="M86 152 V112 h3 v-6 h3 v-6 h4 v-6 h4 v6 h4 v6 h3 v6 h3 V152Z" fill="#FFE08A"/>
+  <path d="M114 152 V100 h3 v-6 h3 v-6 h3 v-6 h4 v6 h3 v6 h3 v6 h3 V152Z" fill="#C9E3B5"/>
+ </g>
+ <g fill="#fff" stroke="#9C7A62" stroke-width="1"><rect x="67" y="108" width="6" height="8" rx="1.5"/><rect x="77" y="108" width="6" height="8" rx="1.5"/><rect x="67" y="124" width="6" height="8" rx="1.5"/><rect x="77" y="124" width="6" height="8" rx="1.5"/>
+  <rect x="91" y="116" width="6" height="8" rx="1.5"/><rect x="102" y="116" width="6" height="8" rx="1.5"/><rect x="91" y="131" width="6" height="8" rx="1.5"/><rect x="102" y="131" width="6" height="8" rx="1.5"/>
+  <rect x="119" y="104" width="6" height="8" rx="1.5"/><rect x="129" y="104" width="6" height="8" rx="1.5"/><rect x="119" y="120" width="6" height="8" rx="1.5"/><rect x="129" y="120" width="6" height="8" rx="1.5"/></g>
+ <g fill="#B5876A"><path d="M72 152 v-9 a3 3 0 0 1 6 0 v9z"/><path d="M96 152 v-9 a3 3 0 0 1 6 0 v9z"/><path d="M124 152 v-9 a3 3 0 0 1 6 0 v9z"/></g>
+ 
+ <g transform="translate(108 52) rotate(-12)">
+  <rect x="-15" y="-11" width="30" height="22" rx="6" fill="#F4C26B" stroke="#C98A2E" stroke-width="1.6"/>
+  <g stroke="#D99A3A" stroke-width="1.4"><line x1="-7" y1="-10" x2="-7" y2="10"/><line x1="0" y1="-10" x2="0" y2="10"/><line x1="7" y1="-10" x2="7" y2="10"/><line x1="-14" y1="-3" x2="14" y2="-3"/><line x1="-14" y1="4" x2="14" y2="4"/></g>
+  <path d="M-10 -11 q5 -6 10 -1 q5 -6 10 1" fill="#fff"/>
+  <circle cx="5" cy="-13" r="3.6" fill="#FF6B7A"/><path d="M4 -16.5 l1 -2 1 2z" fill="#4E9E6E"/>
+ </g>
+
+ 
+ <g transform="translate(158 140)" fill="none" stroke="#5B8DEF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="0" cy="7" r="5.5"/><circle cx="18" cy="7" r="5.5"/><path d="M0 7 L6 -2 L15 -2 L18 7 M6 -2 L9 7 L15 -2 M5 -5 h4 M15 -2 l-1 -4 h3"/>
+  <path d="M2 -9 h10 v4 h-10z" fill="#FFE08A" stroke="#C98A2E" stroke-width="1"/>
+ </g>
+
+ 
+ 
+ <g stroke="#6F7D96" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M184 152 V98 h2 q0 -8 6 -10 q-1 -6 4 -8 q5 2 4 8 q6 2 6 10 h2 V152Z" fill="#8EC5E8"/>
+  <path d="M208 152 V88 h2 q0 -8 5 -10 q-1 -6 4 -8 q5 2 4 8 q5 2 5 10 h2 V152Z" fill="#F7A8B8"/>
+  <path d="M232 152 V104 h2 q0 -8 6 -10 q-1 -6 4 -8 q5 2 4 8 q6 2 6 10 h2 V152Z" fill="#FFD89A"/>
+  <path d="M256 152 V94 h2 q0 -7 5 -9 q-1 -5 3 -7 q4 2 3 7 q5 2 5 9 h2 V152Z" fill="#A9DDB9"/>
+ </g>
+ <g fill="#fff" stroke="#6F7D96" stroke-width="1">
+  <rect x="189" y="104" width="6" height="9" rx="1.5"/><rect x="199" y="104" width="6" height="9" rx="1.5"/><rect x="189" y="120" width="6" height="9" rx="1.5"/><rect x="199" y="120" width="6" height="9" rx="1.5"/>
+  <rect x="213" y="95" width="6" height="9" rx="1.5"/><rect x="223" y="95" width="6" height="9" rx="1.5"/><rect x="213" y="111" width="6" height="9" rx="1.5"/><rect x="223" y="111" width="6" height="9" rx="1.5"/><rect x="213" y="127" width="6" height="9" rx="1.5"/><rect x="223" y="127" width="6" height="9" rx="1.5"/>
+  <rect x="237" y="110" width="6" height="9" rx="1.5"/><rect x="247" y="110" width="6" height="9" rx="1.5"/><rect x="237" y="126" width="6" height="9" rx="1.5"/><rect x="247" y="126" width="6" height="9" rx="1.5"/>
+  <rect x="261" y="100" width="5" height="9" rx="1.5"/><rect x="270" y="100" width="5" height="9" rx="1.5"/><rect x="261" y="116" width="5" height="9" rx="1.5"/><rect x="270" y="116" width="5" height="9" rx="1.5"/>
+  <circle cx="196" cy="90" r="2.2"/><circle cx="219" cy="80" r="2.2"/><circle cx="244" cy="96" r="2.2"/><circle cx="266" cy="87" r="2"/>
+ </g>
+ <g fill="#7A6A9A"><rect x="193" y="140" width="7" height="12" rx="2"/><rect x="217" y="140" width="7" height="12" rx="2"/><rect x="241" y="140" width="7" height="12" rx="2"/><rect x="264" y="140" width="6" height="12" rx="2"/></g>
+ 
+ <g stroke="#8A6B53" stroke-width="1.6" stroke-linejoin="round">
+  <path d="M296 152 L301 98 L321 98 L326 152Z" fill="#F2E3CF"/>
+  <path d="M298 98 L311 84 L324 98Z" fill="#7DB6A0"/>
+  <path d="M307 152 v-12 a4 4 0 0 1 8 0 v12z" fill="#B5876A"/>
+  <rect x="307" y="112" width="8" height="8" rx="2" fill="#fff"/>
+ </g>
+ <g transform="translate(311 92) rotate(18)" stroke="#8A6B53" stroke-width="1.3">
+  <g fill="#fff"><rect x="-3" y="-40" width="7" height="34" rx="1"/><rect x="-3" y="6" width="7" height="34" rx="1"/><rect x="-40" y="-4" width="34" height="7" rx="1"/><rect x="6" y="-4" width="34" height="7" rx="1"/></g>
+  <g stroke-width=".8"><path d="M-3 -30 h7 M-3 -20 h7 M-3 20 h7 M-3 30 h7 M-30 -4 v7 M-20 -4 v7 M20 -4 v7 M30 -4 v7"/></g>
+  <circle r="3.2" fill="#8A6B53"/>
+ </g>
+ 
+ <line x1="311" y1="84" x2="311" y2="72" stroke="#8A6B53" stroke-width="1.2" opacity="0"/>
+ <g transform="translate(336 60)"><line x1="0" y1="0" x2="0" y2="92" stroke="#8A6B53" stroke-width="1.4"/><g transform="translate(1 1)"><rect width="15" height="3.4" fill="#E4473E"/><rect y="3.4" width="15" height="3.4" fill="#fff"/><rect y="6.8" width="15" height="3.4" fill="#3C6FD1"/></g></g>
+ 
+ <g>
+  <g stroke="#4E9E6E" stroke-width="1.6"><line x1="282" y1="152" x2="282" y2="140"/><line x1="290" y1="152" x2="290" y2="138"/><line x1="331" y1="152" x2="331" y2="140"/><line x1="342" y1="152" x2="342" y2="138"/><line x1="350" y1="152" x2="350" y2="141"/></g>
+  <path d="M278 141 q4 -10 8 0 q-4 3 -8 0z" fill="#FF6B7A"/><path d="M286 139 q4 -10 8 0 q-4 3 -8 0z" fill="#FFC94D"/>
+  <path d="M327 141 q4 -10 8 0 q-4 3 -8 0z" fill="#FF8FA3"/><path d="M338 139 q4 -10 8 0 q-4 3 -8 0z" fill="#FF6B7A"/><path d="M346 142 q4 -10 8 0 q-4 3 -8 0z" fill="#FF9F5A"/>
+ </g>
+
+ 
+ <rect x="0" y="152" width="360" height="7" fill="#E8D5C0"/>
+ <rect x="0" y="159" width="360" height="41" fill="url(#hwat)"/>
+ <path d="M14 170 q6 -4 12 0 t12 0 M96 182 q6 -4 12 0 t12 0 M300 176 q6 -4 12 0 t12 0 M196 188 q6 -4 12 0 t12 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+ 
+ <g transform="translate(222 168)"><path d="M-22 0 h44 l-6 9 h-32z" fill="#FF9F5A" stroke="#C9733A" stroke-width="1.4" stroke-linejoin="round"/><rect x="-12" y="-7" width="22" height="7" rx="3" fill="#fff" stroke="#C9733A" stroke-width="1.2"/></g>
+ 
+ <g font-size="10.5" font-weight="800" text-anchor="middle">
+  <rect x="52" y="168" width="58" height="18" rx="9" fill="#fff" opacity=".92"/><text x="81" y="181" fill="#4A3A33">比利時 BE</text>
+  <rect x="270" y="181" width="56" height="16" rx="8" fill="#fff" opacity=".92"/><text x="298" y="193" fill="#4A3A33">荷蘭 NL</text>
+ </g>
+ <g fill="#FFC94D"><path d="M150 76 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M276 54 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
 </svg>`;}
 
 function tripCard(t){const st=tripState(t);const td=todayStr();
